@@ -1,4 +1,4 @@
-name: Gerar APK
+name: Gerar APK 1.1
 on:
   push:
   workflow_dispatch:
@@ -8,7 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Extrair o projeto
-        run: unzip -o "$(ls *.zip | head -n 1)" -d projeto
+        run: unzip -o PapoBots3.zip -d projeto
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -20,5 +20,5 @@ jobs:
         working-directory: projeto
       - uses: actions/upload-artifact@v4
         with:
-          name: PapoBots-apk
+          name: PapoBots-1.1-apk
           path: projeto/app/build/outputs/apk/debug/*.apk
