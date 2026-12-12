@@ -7,6 +7,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Extrair o projeto
+        run: unzip -o "$(ls *.zip | head -n 1)" -d projeto
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -15,7 +17,8 @@ jobs:
         with:
           gradle-version: 8.10.2
       - run: gradle assembleDebug --no-daemon
+        working-directory: projeto
       - uses: actions/upload-artifact@v4
         with:
           name: PapoBots-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: projeto/app/build/outputs/apk/debug/*.apk
