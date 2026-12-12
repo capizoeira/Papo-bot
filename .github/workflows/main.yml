@@ -8,7 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Extrair o projeto
-        run: unzip -o PapoBots5.zip -d projeto
+        run: unzip -o PapoBots6.zip -d projeto
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
